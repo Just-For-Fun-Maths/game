@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just For Fun Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Just For Fun Math 首頁">
+        <span class="brand-icon" aria-hidden="true">∫</span>
+        <span class="brand-text">
+          <span class="brand-title">Just For Fun Math</span>
+          <span class="brand-sub">中學數學互動遊戲空間</span>
+        </span>
+      </button>
+
+      <nav class="grade-nav" aria-label="年級選擇">
+        <button class="nav-pill" data-view="home" type="button">首頁</button>
+        <button class="nav-pill" data-view="S1" type="button">S1</button>
+        <button class="nav-pill" data-view="S2" type="button">S2</button>
+        <button class="nav-pill has-game" data-view="S3" type="button">
+          S3 <span class="nav-dot" title="已有遊戲"></span>
+        </button>
+        <button class="nav-pill has-game" data-view="S4" type="button">
+          S4 <span class="nav-dot" title="已有遊戲"></span>
+        </button>
+        <button class="nav-pill" data-view="S5" type="button">S5</button>
+        <button class="nav-pill" data-view="S6" type="button">S6</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- HOME VIEW -->
+    <section class="view-section active" id="view-home" data-section="home">
+      <div class="hero">
+        <div class="hero-badge">✦ PERSONAL MATH ARCADE</div>
+        <h1 class="hero-title">Just For Fun Math</h1>
+        <p class="hero-desc">
+          把抽象的中學數學變成動手玩的小遊戲。選擇下方 <strong>S1 – S6</strong> 級別，開始你的數學探索之旅！
+        </p>
+        <div class="hero-actions">
+          <button class="btn-secondary" data-view="S3" type="button">
+            遊玩 S3：幾何核心工程師 →
+          </button>
+          <button class="btn-primary" id="heroJumpS4Btn" type="button">
+            立即遊玩 S4：多項式拆解工程師 →
+          </button>
+        </div>
+      </div>
+
+      <div class="grade-grid" aria-label="S1 至 S6 年級卡片">
+        <button class="grade-card" data-view="S1" type="button">
+          <div class="grade-card-top">
+            <span class="grade-tag">S1</span>
+            <span class="status-badge soon">籌備中</span>
+          </div>
+          <h2>中一數學</h2>
+          <p>有向數、代數基礎、一元一次方程與幾何入門。</p>
+          <span class="card-cta">進入 S1 →</span>
+        </button>
+
+        <button class="grade-card" data-view="S2" type="button">
+          <div class="grade-card-top">
+            <span class="grade-tag">S2</span>
+            <span class="status-badge soon">籌備中</span>
+          </div>
+          <h2>中二數學</h2>
+          <p>恆等式、因式分解、畢氏定理與三角比初探。</p>
+          <span class="card-cta">進入 S2 →</span>
+        </button>
+
+        <button class="grade-card featured" data-view="S3" type="button">
+          <div class="grade-card-top">
+            <span class="grade-tag">S3</span>
+            <span class="status-badge live">1 款可玩遊戲</span>
+          </div>
+          <h2>中三數學</h2>
+          <p>指數定律、演繹幾何、坐標幾何與概率基礎。</p>
+          <div class="featured-game-chip">🎮 幾何核心工程師</div>
+          <span class="card-cta">立即挑戰 S3 →</span>
+        </button>
+
+        <button class="grade-card featured" data-view="S4" type="button">
+          <div class="grade-card-top">
+            <span class="grade-tag">S4</span>
+            <span class="status-badge live">2 款可玩遊戲</span>
+          </div>
+          <h2>中四數學</h2>
+          <p>多項式長除法、二次方程、函數圖像與圓的基本性質。</p>
+          <div class="featured-game-chips">
+            <span class="featured-game-chip">🎮 多項式拆解工程師</span>
+            <span class="featured-game-chip">🎯 二次方程拆解師</span>
+          </div>
+          <span class="card-cta">立即挑戰 S4 →</span>
+        </button>
+
+        <button class="grade-card" data-view="S5" type="button">
+          <div class="grade-card-top">
+            <span class="grade-tag">S5</span>
+            <span class="status-badge soon">籌備中</span>
+          </div>
+          <h2>中五數學</h2>
+          <p>排列與組合、軌跡、直線與圓方程、線性規劃。</p>
+          <span class="card-cta">進入 S5 →</span>
+        </button>
+
+        <button class="grade-card" data-view="S6" type="button">
+          <div class="grade-card-top">
+            <span class="grade-tag">S6</span>
+            <span class="status-badge soon">籌備中</span>
+          </div>
+          <h2>中六數學</h2>
+          <p>等差與等比數列、統計應用與 DSE 綜合挑戰。</p>
+          <span class="card-cta">進入 S6 →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- DYNAMIC PLACEHOLDER VIEW FOR S1, S2, S3, S5, S6 -->
+    <section class="view-section" id="view-grade-placeholder" data-section="placeholder">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" id="phKicker">SECONDARY MATH</span>
+          <h1 class="section-title" id="phTitle">S1 中一數學</h1>
+          <p class="section-subtitle" id="phDesc"></p>
+        </div>
+        <button class="btn-secondary" data-view="home" type="button">← 返回首頁</button>
+      </div>
+
+      <div class="coming-soon-card">
+        <div class="coming-soon-icon" aria-hidden="true">📐</div>
+        <h2 id="phCardTitle">S1 互動遊戲區即將登場</h2>
+        <p id="phCardDesc">這裡已為你預留好空間，日後可隨時加入新的數學小遊戲或互動練習。</p>
+        <div class="topic-pills" id="phTopics"></div>
+        <div class="coming-soon-actions">
+          <button class="btn-primary" data-view="S4" type="button">先去玩 S4：多項式拆解工程師 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3 VIEW WITH EMBEDDED PADLET ARCADE GAME -->
+    <section class="view-section" id="view-S3" data-section="S3">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">S3 · 中三數學 · GEOMETRY</span>
+          <h1 class="section-title">幾何核心工程師</h1>
+          <p class="section-subtitle">
+            來自 Padlet Arcade 的中三幾何互動挑戰，直接在網頁內遊玩或切換全螢幕模式。
+          </p>
+        </div>
+        <div class="section-actions">
+          <button class="btn-secondary" id="reloadS3GameBtn" type="button">↻ 重新載入</button>
+          <button class="btn-secondary" id="toggleS3FullscreenBtn" type="button">⛶ 全螢幕遊玩</button>
+          <a
+            class="btn-ghost"
+            href="https://arcade.padlet.com/game/AKEAPoqgK5?link_shared=1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            新分頁開啟 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="game-shell embed-shell" id="s3GameShell">
+        <iframe
+          id="s3GameIframe"
+          class="embed-iframe"
+          title="幾何核心工程師 | Padlet Arcade"
+          data-src="https://arcade.padlet.com/game/AKEAPoqgK5?link_shared=1"
+          allow="fullscreen; autoplay; clipboard-read; clipboard-write"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="embed-note">
+        若畫面未能載入（例如瀏覽器封鎖本機檔案嵌入），請點擊右上方「新分頁開啟 ↗」直接遊玩。
+      </p>
+    </section>
+
+    <!-- S4 VIEW WITH MULTI-GAME SWITCHER -->
+    <section class="view-section" id="view-S4" data-section="S4">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">S4 · 中四數學 · 2 GAMES</span>
+          <h1 class="section-title" id="s4ActiveTitle">多項式拆解工程師</h1>
+          <p class="section-subtitle" id="s4ActiveSubtitle">
+            透過「組商項 → 直接減法」拆解多項式護盾，支援分數係數、自訂題目與鍵盤操作。
+          </p>
+        </div>
+        <div class="section-actions">
+          <button class="btn-secondary" id="reloadS4PadletBtn" type="button" style="display: none;">↻ 重新載入</button>
+          <button class="btn-secondary" id="toggleFullscreenBtn" type="button">⛶ 全螢幕遊玩</button>
+          <a
+            class="btn-ghost"
+            id="s4ExternalLink"
+            href="https://arcade.padlet.com/game/5K5M3v8oKY"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            原版 Padlet Arcade ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="game-switcher" role="tablist" aria-label="S4 遊戲選擇">
+        <button class="game-tab active" data-s4-game="poly" role="tab" aria-selected="true" type="button">
+          🎮 多項式拆解工程師
+        </button>
+        <button class="game-tab" data-s4-game="padlet2" role="tab" aria-selected="false" type="button">
+          🎯 二次方程拆解師
+        </button>
+      </div>
+
+      <!-- S4 GAME 1: POLYNOMIAL DEMOLITION ENGINEER -->
+      <div class="s4-game-pane active" id="s4PanePoly">
+        <div class="game-shell" id="s4GameShell">
+          <!-- Populated by games/s4-polynomial-division.js -->
+        </div>
+      </div>
+
+      <!-- S4 GAME 2: PADLET ARCADE (gjDZ6oEXKD) -->
+      <div class="s4-game-pane" id="s4PanePadlet2">
+        <div class="game-shell embed-shell" id="s4Padlet2Shell">
+          <iframe
+            id="s4Padlet2Iframe"
+            class="embed-iframe"
+            title="二次方程拆解師 | Padlet Arcade"
+            data-src="https://arcade.padlet.com/game/gjDZ6oEXKD?link_shared=1"
+            allow="fullscreen; autoplay; clipboard-read; clipboard-write"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="embed-note">
+          若畫面未能載入（例如瀏覽器封鎖本機檔案嵌入），請點擊右上方「新分頁開啟 ↗」直接遊玩。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="footerYear">2026</span> Just For Fun Math · S1 – S6 個人數學遊戲網頁</p>
+  </footer>
+
+  <script src="games/s4-polynomial-division.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
