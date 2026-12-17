@@ -26,7 +26,9 @@
 
       <nav class="grade-nav" aria-label="年級選擇">
         <button class="nav-pill" data-view="home" type="button">首頁</button>
-        <button class="nav-pill" data-view="S1" type="button">S1</button>
+        <button class="nav-pill has-game" data-view="S1" type="button">
+          S1 <span class="nav-dot" title="已有遊戲"></span>
+        </button>
         <button class="nav-pill" data-view="S2" type="button">S2</button>
         <button class="nav-pill has-game" data-view="S3" type="button">
           S3 <span class="nav-dot" title="已有遊戲"></span>
@@ -60,14 +62,15 @@
       </div>
 
       <div class="grade-grid" aria-label="S1 至 S6 年級卡片">
-        <button class="grade-card" data-view="S1" type="button">
+        <button class="grade-card featured" data-view="S1" type="button">
           <div class="grade-card-top">
             <span class="grade-tag">S1</span>
-            <span class="status-badge soon">籌備中</span>
+            <span class="status-badge live">1 款可玩遊戲</span>
           </div>
           <h2>中一數學</h2>
           <p>有向數、代數基礎、一元一次方程與幾何入門。</p>
-          <span class="card-cta">進入 S1 →</span>
+          <div class="featured-game-chip">🎮 百分變化挑戰賽</div>
+          <span class="card-cta">立即挑戰 S1 →</span>
         </button>
 
         <button class="grade-card" data-view="S2" type="button">
@@ -147,6 +150,45 @@
           <button class="btn-primary" data-view="S4" type="button">先去玩 S4：多項式拆解工程師 →</button>
         </div>
       </div>
+    </section>
+
+    <!-- S1 VIEW WITH EMBEDDED PADLET ARCADE GAME -->
+    <section class="view-section" id="view-S1" data-section="S1">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">S1 · 中一數學 · PERCENTAGE CHANGE</span>
+          <h1 class="section-title">百分變化挑戰賽</h1>
+          <p class="section-subtitle">
+            來自 Padlet Arcade 的中一百分變化互動挑戰，直接在網頁內遊玩或切換全螢幕模式。
+          </p>
+        </div>
+        <div class="section-actions">
+          <button class="btn-secondary" id="reloadS1GameBtn" type="button">↻ 重新載入</button>
+          <button class="btn-secondary" id="toggleS1FullscreenBtn" type="button">⛶ 全螢幕遊玩</button>
+          <a
+            class="btn-ghost"
+            href="https://arcade.padlet.com/game/RKnxDJa2j1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            新分頁開啟 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="game-shell embed-shell" id="s1GameShell">
+        <iframe
+          id="s1GameIframe"
+          class="embed-iframe"
+          title="百分變化挑戰賽 | Padlet Arcade"
+          data-src="https://arcade.padlet.com/game/RKnxDJa2j1"
+          allow="fullscreen; autoplay; clipboard-read; clipboard-write"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="embed-note">
+        若畫面未能載入（例如瀏覽器封鎖本機檔案嵌入），請點擊右上方「新分頁開啟 ↗」直接遊玩。
+      </p>
     </section>
 
     <!-- S3 VIEW WITH EMBEDDED PADLET ARCADE GAME -->

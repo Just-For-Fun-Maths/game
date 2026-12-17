@@ -50,8 +50,11 @@
   const navButtons = document.querySelectorAll('.nav-pill[data-view]');
   const viewHome = document.getElementById('view-home');
   const viewPlaceholder = document.getElementById('view-grade-placeholder');
+  const viewS1 = document.getElementById('view-S1');
   const viewS3 = document.getElementById('view-S3');
   const viewS4 = document.getElementById('view-S4');
+  const s1Iframe = document.getElementById('s1GameIframe');
+  let s1Loaded = false;
   const s3Iframe = document.getElementById('s3GameIframe');
   let s3Loaded = false;
 
@@ -132,11 +135,18 @@
 
     viewHome.classList.remove('active');
     viewPlaceholder.classList.remove('active');
+    if (viewS1) viewS1.classList.remove('active');
     if (viewS3) viewS3.classList.remove('active');
     viewS4.classList.remove('active');
 
     if (target === 'home') {
       viewHome.classList.add('active');
+    } else if (target === 'S1') {
+      if (viewS1) viewS1.classList.add('active');
+      if (s1Iframe && !s1Loaded) {
+        s1Iframe.src = s1Iframe.dataset.src;
+        s1Loaded = true;
+      }
     } else if (target === 'S3') {
       if (viewS3) viewS3.classList.add('active');
       if (s3Iframe && !s3Loaded) {
@@ -218,10 +228,19 @@
     });
   }
 
+  bindFullscreen('toggleS1FullscreenBtn', 's1GameShell');
   bindFullscreen('toggleS3FullscreenBtn', 's3GameShell');
   bindFullscreen('toggleFullscreenBtn', () =>
     document.getElementById(currentS4Game === 'padlet2' ? 's4Padlet2Shell' : 's4GameShell')
   );
+
+  const reloadS1Btn = document.getElementById('reloadS1GameBtn');
+  if (reloadS1Btn && s1Iframe) {
+    reloadS1Btn.addEventListener('click', () => {
+      s1Iframe.src = s1Iframe.dataset.src;
+      s1Loaded = true;
+    });
+  }
 
   s4GameTabs.forEach((tab) => {
     tab.addEventListener('click', () => setS4Game(tab.dataset.s4Game));
