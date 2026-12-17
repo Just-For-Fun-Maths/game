@@ -45,7 +45,10 @@
   };
 
   let currentView = 'home';
+  let s1GameInstance = null;
+  let s3GameInstance = null;
   let s4GameInstance = null;
+  let s4QuadInstance = null;
 
   const navButtons = document.querySelectorAll('.nav-pill[data-view]');
   const viewHome = document.getElementById('view-home');
@@ -53,20 +56,13 @@
   const viewS1 = document.getElementById('view-S1');
   const viewS3 = document.getElementById('view-S3');
   const viewS4 = document.getElementById('view-S4');
-  const s1Iframe = document.getElementById('s1GameIframe');
-  let s1Loaded = false;
-  const s3Iframe = document.getElementById('s3GameIframe');
-  let s3Loaded = false;
 
-  const s4Padlet2Iframe = document.getElementById('s4Padlet2Iframe');
   const s4PanePoly = document.getElementById('s4PanePoly');
   const s4PanePadlet2 = document.getElementById('s4PanePadlet2');
   const s4ActiveTitle = document.getElementById('s4ActiveTitle');
   const s4ActiveSubtitle = document.getElementById('s4ActiveSubtitle');
   const s4ExternalLink = document.getElementById('s4ExternalLink');
-  const reloadS4PadletBtn = document.getElementById('reloadS4PadletBtn');
   const s4GameTabs = document.querySelectorAll('.game-tab[data-s4-game]');
-  let s4Padlet2Loaded = false;
   let currentS4Game = 'poly';
 
   const S4_GAME_META = {
@@ -78,9 +74,9 @@
     },
     padlet2: {
       title: '二次方程拆解師',
-      subtitle: '來自 Padlet Arcade 的中四二次方程互動挑戰，直接在網頁內遊玩或切換全螢幕模式。',
+      subtitle: '6 大二次方程題型練習與綜合挑戰計分模式：先選策略，再配對步驟與做法（永久獨立內建版）。',
       url: 'https://arcade.padlet.com/game/gjDZ6oEXKD?link_shared=1',
-      linkText: '新分頁開啟 ↗'
+      linkText: '原版 Padlet Arcade ↗'
     }
   };
 
@@ -103,17 +99,18 @@
       s4ExternalLink.href = meta.url;
       s4ExternalLink.textContent = meta.linkText;
     }
-    if (reloadS4PadletBtn) {
-      reloadS4PadletBtn.style.display = currentS4Game === 'padlet2' ? '' : 'none';
-    }
 
-    if (currentS4Game === 'padlet2' && s4Padlet2Iframe && !s4Padlet2Loaded) {
-      s4Padlet2Iframe.src = s4Padlet2Iframe.dataset.src;
-      s4Padlet2Loaded = true;
+    if (currentS4Game === 'padlet2' && !s4QuadInstance && window.QuadraticDecoderGame) {
+      s4QuadInstance = window.QuadraticDecoderGame.mount(
+        document.getElementById('s4Padlet2Shell')
+      );
     }
 
     if (s4GameInstance && typeof s4GameInstance.setActive === 'function') {
       s4GameInstance.setActive(currentView === 'S4' && currentS4Game === 'poly');
+    }
+    if (s4QuadInstance && typeof s4QuadInstance.setActive === 'function') {
+      s4QuadInstance.setActive(currentView === 'S4' && currentS4Game === 'padlet2');
     }
   }
 
@@ -143,21 +140,28 @@
       viewHome.classList.add('active');
     } else if (target === 'S1') {
       if (viewS1) viewS1.classList.add('active');
-      if (s1Iframe && !s1Loaded) {
-        s1Iframe.src = s1Iframe.dataset.src;
-        s1Loaded = true;
+      if (!s1GameInstance && window.PercentageChallengeGame) {
+        s1GameInstance = window.PercentageChallengeGame.mount(
+          document.getElementById('s1GameShell')
+        );
       }
     } else if (target === 'S3') {
       if (viewS3) viewS3.classList.add('active');
-      if (s3Iframe && !s3Loaded) {
-        s3Iframe.src = s3Iframe.dataset.src;
-        s3Loaded = true;
+      if (!s3GameInstance && window.GeometryCentreGame) {
+        s3GameInstance = window.GeometryCentreGame.mount(
+          document.getElementById('s3GameShell')
+        );
       }
     } else if (target === 'S4') {
       viewS4.classList.add('active');
       if (!s4GameInstance && window.PolynomialDemolitionGame) {
         s4GameInstance = window.PolynomialDemolitionGame.mount(
           document.getElementById('s4GameShell')
+        );
+      }
+      if (currentS4Game === 'padlet2' && !s4QuadInstance && window.QuadraticDecoderGame) {
+        s4QuadInstance = window.QuadraticDecoderGame.mount(
+          document.getElementById('s4Padlet2Shell')
         );
       }
     } else {
@@ -173,8 +177,14 @@
       viewPlaceholder.classList.add('active');
     }
 
+    if (s1GameInstance && typeof s1GameInstance.setActive === 'function') {
+      s1GameInstance.setActive(target === 'S1');
+    }
     if (s4GameInstance && typeof s4GameInstance.setActive === 'function') {
       s4GameInstance.setActive(target === 'S4' && currentS4Game === 'poly');
+    }
+    if (s4QuadInstance && typeof s4QuadInstance.setActive === 'function') {
+      s4QuadInstance.setActive(target === 'S4' && currentS4Game === 'padlet2');
     }
 
     if (pushHash) {
@@ -234,32 +244,9 @@
     document.getElementById(currentS4Game === 'padlet2' ? 's4Padlet2Shell' : 's4GameShell')
   );
 
-  const reloadS1Btn = document.getElementById('reloadS1GameBtn');
-  if (reloadS1Btn && s1Iframe) {
-    reloadS1Btn.addEventListener('click', () => {
-      s1Iframe.src = s1Iframe.dataset.src;
-      s1Loaded = true;
-    });
-  }
-
   s4GameTabs.forEach((tab) => {
     tab.addEventListener('click', () => setS4Game(tab.dataset.s4Game));
   });
-
-  if (reloadS4PadletBtn && s4Padlet2Iframe) {
-    reloadS4PadletBtn.addEventListener('click', () => {
-      s4Padlet2Iframe.src = s4Padlet2Iframe.dataset.src;
-      s4Padlet2Loaded = true;
-    });
-  }
-
-  const reloadS3Btn = document.getElementById('reloadS3GameBtn');
-  if (reloadS3Btn && s3Iframe) {
-    reloadS3Btn.addEventListener('click', () => {
-      s3Iframe.src = s3Iframe.dataset.src;
-      s3Loaded = true;
-    });
-  }
 
   // Hash navigation support
   window.addEventListener('hashchange', () => {

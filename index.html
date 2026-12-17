@@ -152,18 +152,17 @@
       </div>
     </section>
 
-    <!-- S1 VIEW WITH EMBEDDED PADLET ARCADE GAME -->
+    <!-- S1 VIEW WITH STANDALONE PERCENTAGE CHANGE CHALLENGE -->
     <section class="view-section" id="view-S1" data-section="S1">
       <div class="section-header">
         <div>
           <span class="section-kicker">S1 · 中一數學 · PERCENTAGE CHANGE</span>
           <h1 class="section-title">百分變化挑戰賽</h1>
           <p class="section-subtitle">
-            來自 Padlet Arcade 的中一百分變化互動挑戰，直接在網頁內遊玩或切換全螢幕模式。
+            15 階百萬獎分階梯、2 次機會、3 大求助錦囊與中英雙語模式（永久獨立內建版）。
           </p>
         </div>
         <div class="section-actions">
-          <button class="btn-secondary" id="reloadS1GameBtn" type="button">↻ 重新載入</button>
           <button class="btn-secondary" id="toggleS1FullscreenBtn" type="button">⛶ 全螢幕遊玩</button>
           <a
             class="btn-ghost"
@@ -171,38 +170,27 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            新分頁開啟 ↗
+            原版 Padlet Arcade ↗
           </a>
         </div>
       </div>
 
-      <div class="game-shell embed-shell" id="s1GameShell">
-        <iframe
-          id="s1GameIframe"
-          class="embed-iframe"
-          title="百分變化挑戰賽 | Padlet Arcade"
-          data-src="https://arcade.padlet.com/game/RKnxDJa2j1"
-          allow="fullscreen; autoplay; clipboard-read; clipboard-write"
-          allowfullscreen
-        ></iframe>
+      <div class="game-shell pc-shell" id="s1GameShell">
+        <!-- Populated by games/s1-percentage-change.js -->
       </div>
-      <p class="embed-note">
-        若畫面未能載入（例如瀏覽器封鎖本機檔案嵌入），請點擊右上方「新分頁開啟 ↗」直接遊玩。
-      </p>
     </section>
 
-    <!-- S3 VIEW WITH EMBEDDED PADLET ARCADE GAME -->
+    <!-- S3 VIEW WITH STANDALONE GEOMETRY CENTRE ENGINEER -->
     <section class="view-section" id="view-S3" data-section="S3">
       <div class="section-header">
         <div>
-          <span class="section-kicker">S3 · 中三數學 · GEOMETRY</span>
+          <span class="section-kicker">S3 · 中三數學 · FOUR CENTRES OF A TRIANGLE</span>
           <h1 class="section-title">幾何核心工程師</h1>
           <p class="section-subtitle">
-            來自 Padlet Arcade 的中三幾何互動挑戰，直接在網頁內遊玩或切換全螢幕模式。
+            畫兩條構造線找出內心、外心、重心與垂心，啟動幾何與物理模擬驗證（永久獨立內建版）。
           </p>
         </div>
         <div class="section-actions">
-          <button class="btn-secondary" id="reloadS3GameBtn" type="button">↻ 重新載入</button>
           <button class="btn-secondary" id="toggleS3FullscreenBtn" type="button">⛶ 全螢幕遊玩</button>
           <a
             class="btn-ghost"
@@ -210,24 +198,14 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            新分頁開啟 ↗
+            原版 Padlet Arcade ↗
           </a>
         </div>
       </div>
 
-      <div class="game-shell embed-shell" id="s3GameShell">
-        <iframe
-          id="s3GameIframe"
-          class="embed-iframe"
-          title="幾何核心工程師 | Padlet Arcade"
-          data-src="https://arcade.padlet.com/game/AKEAPoqgK5?link_shared=1"
-          allow="fullscreen; autoplay; clipboard-read; clipboard-write"
-          allowfullscreen
-        ></iframe>
+      <div class="game-shell gc-shell" id="s3GameShell">
+        <!-- Populated by games/s3-geometry-centre.js -->
       </div>
-      <p class="embed-note">
-        若畫面未能載入（例如瀏覽器封鎖本機檔案嵌入），請點擊右上方「新分頁開啟 ↗」直接遊玩。
-      </p>
     </section>
 
     <!-- S4 VIEW WITH MULTI-GAME SWITCHER -->
@@ -241,7 +219,6 @@
           </p>
         </div>
         <div class="section-actions">
-          <button class="btn-secondary" id="reloadS4PadletBtn" type="button" style="display: none;">↻ 重新載入</button>
           <button class="btn-secondary" id="toggleFullscreenBtn" type="button">⛶ 全螢幕遊玩</button>
           <a
             class="btn-ghost"
@@ -271,21 +248,11 @@
         </div>
       </div>
 
-      <!-- S4 GAME 2: PADLET ARCADE (gjDZ6oEXKD) -->
+      <!-- S4 GAME 2: STANDALONE QUADRATIC EQUATION DECODER -->
       <div class="s4-game-pane" id="s4PanePadlet2">
-        <div class="game-shell embed-shell" id="s4Padlet2Shell">
-          <iframe
-            id="s4Padlet2Iframe"
-            class="embed-iframe"
-            title="二次方程拆解師 | Padlet Arcade"
-            data-src="https://arcade.padlet.com/game/gjDZ6oEXKD?link_shared=1"
-            allow="fullscreen; autoplay; clipboard-read; clipboard-write"
-            allowfullscreen
-          ></iframe>
+        <div class="game-shell qd-shell" id="s4Padlet2Shell">
+          <!-- Populated by games/s4-quadratic.js -->
         </div>
-        <p class="embed-note">
-          若畫面未能載入（例如瀏覽器封鎖本機檔案嵌入），請點擊右上方「新分頁開啟 ↗」直接遊玩。
-        </p>
       </div>
     </section>
   </main>
@@ -294,7 +261,10 @@
     <p>© <span id="footerYear">2026</span> Just For Fun Math · S1 – S6 個人數學遊戲網頁</p>
   </footer>
 
+  <script src="games/s1-percentage-change.js"></script>
+  <script src="games/s3-geometry-centre.js"></script>
   <script src="games/s4-polynomial-division.js"></script>
+  <script src="games/s4-quadratic.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
